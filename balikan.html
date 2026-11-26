@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satu Pertanyaan untukmu 💌</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            peach: '#FFE8D6',
+            roseGold: '#E07A5F',
+            goldAccent: '#D4A373',
+            deepPlum: '#3D2C3E',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FFF3E6] to-[#FDE2E4] font-sans text-deepPlum selection:bg-roseGold selection:text-white">
+  <main class="flex min-h-screen flex-col items-center justify-center px-4 py-12">
+    <section class="relative w-full max-w-xl overflow-hidden rounded-3xl border border-amber-200/60 bg-white/80 p-8 text-center shadow-xl backdrop-blur-lg sm:p-12">
+      <div class="pointer-events-none absolute -left-12 -top-12 h-36 w-36 rounded-full bg-amber-200/30 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 rounded-full bg-rose-200/30 blur-2xl"></div>
+
+      <div class="relative">
+        <span class="mb-5 inline-flex rounded-full border border-rose-200/60 bg-amber-100/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-roseGold sm:text-sm">
+          Dari hati 💌
+        </span>
+        <h1 class="font-serif text-3xl font-bold leading-tight text-deepPlum sm:text-5xl">
+          Maukah kamu
+          <span class="mt-1 block font-script text-5xl text-roseGold sm:text-6xl">balikan?</span>
+        </h1>
+        <p class="mt-5 text-sm leading-relaxed text-deepPlum/70 sm:text-base">
+          Apa pun jawabanmu, terima kasih sudah membaca sampai di sini.
+        </p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" onclick="showAnswer('iya')" class="rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#E07A5F] px-8 py-3 font-semibold text-white shadow-md transition hover:brightness-105 active:scale-95">
+            Iya 💖
+          </button>
+          <button type="button" onclick="showAnswer('tidak')" class="rounded-2xl border border-amber-300/70 bg-white/80 px-8 py-3 font-semibold text-deepPlum shadow-sm transition hover:bg-amber-50 active:scale-95">
+            Tidak
+          </button>
+        </div>
+
+        <p id="answer-message" class="mt-6 min-h-6 text-sm font-semibold text-roseGold" aria-live="polite"></p>
+        <a href="index.html" class="mt-8 inline-block text-sm font-semibold text-deepPlum/65 underline decoration-amber-400 underline-offset-4 transition hover:text-roseGold">
+          Kembali ke halaman utama
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showAnswer(answer) {
+      const message = document.getElementById('answer-message');
+      message.textContent = answer === 'iya'
+        ? 'Aku senang mendengarnya 💖'
+        : 'Tidak apa-apa. Terima kasih sudah menjawab dengan jujur 🤍';
+    }
+  </script>
+</body>
+</html>
