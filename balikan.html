@@ -59,6 +59,9 @@
         </div>
 
         <p id="answer-message" class="mt-6 min-h-6 text-sm font-semibold text-roseGold" aria-live="polite"></p>
+        <a id="whatsapp-link" class="mt-3 hidden rounded-xl bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700" target="_blank" rel="noopener noreferrer">
+          Buka WhatsApp
+        </a>
         <a href="index.html" class="mt-8 inline-block text-sm font-semibold text-deepPlum/65 underline decoration-amber-400 underline-offset-4 transition hover:text-roseGold">
           Kembali ke halaman utama
         </a>
@@ -69,18 +72,23 @@
   <script>
     function showAnswer(answer) {
       const message = document.getElementById('answer-message');
+      const whatsappLink = document.getElementById('whatsapp-link');
+      whatsappLink.classList.add('hidden');
       message.textContent = answer === 'iya'
         ? 'Aku senang mendengarnya 💖'
         : 'Tidak apa-apa. Terima kasih sudah menjawab dengan jujur 🤍';
 
+      const whatsappTab = window.open('about:blank', '_blank');
       const phoneInput = window.prompt('Masukkan nomor WhatsApp tujuan dengan kode negara (contoh: 6281234567890):');
       if (phoneInput === null || phoneInput.trim() === '') {
+        if (whatsappTab) whatsappTab.close();
         message.textContent += ' Pesan WhatsApp tidak disiapkan karena nomor belum diisi.';
         return;
       }
 
       const phone = phoneInput.replace(/\D/g, '');
       if (phone.length < 7 || phone.length > 15) {
+        if (whatsappTab) whatsappTab.close();
         message.textContent += ' Nomor WhatsApp tidak valid.';
         return;
       }
@@ -89,8 +97,15 @@
         ? 'Aku menerima ajakanmu untuk balikan 💖'
         : 'Maaf, aku menolak ajakanmu untuk balikan. Terima kasih sudah jujur 🤍';
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      message.textContent += ' WhatsApp dibuka dengan pesan terisi. Tekan Kirim untuk mengirimnya.';
+      whatsappLink.href = whatsappUrl;
+      whatsappLink.classList.remove('hidden');
+      if (whatsappTab) {
+        whatsappTab.opener = null;
+        whatsappTab.location.href = whatsappUrl;
+        message.textContent += ' Pesan sudah disiapkan di WhatsApp. Tekan Kirim untuk mengirimnya.';
+      } else {
+        message.textContent += ' Pop-up terblokir. Tekan tombol Buka WhatsApp, lalu tekan Kirim di WhatsApp.';
+      }
     }
   </script>
 </body>
