@@ -72,6 +72,25 @@
       message.textContent = answer === 'iya'
         ? 'Aku senang mendengarnya 💖'
         : 'Tidak apa-apa. Terima kasih sudah menjawab dengan jujur 🤍';
+
+      const phoneInput = window.prompt('Masukkan nomor WhatsApp tujuan dengan kode negara (contoh: 6281234567890):');
+      if (phoneInput === null || phoneInput.trim() === '') {
+        message.textContent += ' Pesan WhatsApp tidak disiapkan karena nomor belum diisi.';
+        return;
+      }
+
+      const phone = phoneInput.replace(/\D/g, '');
+      if (phone.length < 7 || phone.length > 15) {
+        message.textContent += ' Nomor WhatsApp tidak valid.';
+        return;
+      }
+
+      const whatsappMessage = answer === 'iya'
+        ? 'Aku menerima ajakanmu untuk balikan 💖'
+        : 'Maaf, aku menolak ajakanmu untuk balikan. Terima kasih sudah jujur 🤍';
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      message.textContent += ' WhatsApp dibuka dengan pesan terisi. Tekan Kirim untuk mengirimnya.';
     }
   </script>
 </body>
